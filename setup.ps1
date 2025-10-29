@@ -81,7 +81,7 @@ Write-Host "📚 Next steps:" -ForegroundColor Cyan
 Write-Host "   1. Update the BASE_URL in .env file with your Angular app URL"
 Write-Host "   2. Update selectors in page objects to match your application"
 Write-Host "   3. Run example tests: npm test tests/e2e/example.spec.ts"
-Write-Host "   4. Read GETTING_STARTED.md for detailed instructions"
+Write-Host "   4. Read README.md for complete documentation"
 Write-Host ""
 Write-Host "🚀 Quick commands:" -ForegroundColor Cyan
 Write-Host "   npm test              # Run all tests"
