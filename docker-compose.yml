@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  playwright-tests:
+    image: mcr.microsoft.com/playwright:v1.40.0-jammy
+    volumes:
+      - .:/app
+      - /app/node_modules
+    working_dir: /app
+    environment:
+      - CI=true
+      - BASE_URL=${BASE_URL:-http://host.docker.internal:4200}
+    command: sh -c "npm ci && npm test"
+    
+    # Optional: Run tests in different browsers
+    # command: sh -c "npm ci && npm test -- --project=chromium"
+    
+    network_mode: host
+
+  # Optional: Run Angular app and tests together
+  playwright-with-app:
+    image: mcr.microsoft.com/playwright:v1.40.0-jammy
+    volumes:
+      - .:/app
+      - /app/node_modules
+    working_dir: /app
+    environment:
+      - CI=true
+      - BASE_URL=http://localhost:4200
+    command: sh -c "npm ci && npm test"
+    depends_on:
+      - angular-app
+    network_mode: host
+
+  angular-app:
+    image: node:20
+    volumes:
+      - ../:/app  # Mount parent directory (your Angular app)
+    working_dir: /app
+    command: npm start
+    ports:
+      - "4200:4200"
+    environment:
+      - NODE_ENV=development
+

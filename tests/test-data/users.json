@@ -1,0 +1,19 @@
+{
+  "validUser": {
+    "email": "valid.user@example.com",
+    "password": "ValidPass123!",
+    "firstName": "John",
+    "lastName": "Doe"
+  },
+  "adminUser": {
+    "email": "admin@example.com",
+    "password": "AdminPass123!",
+    "firstName": "Admin",
+    "lastName": "User"
+  },
+  "invalidUser": {
+    "email": "invalid@example.com",
+    "password": "wrongpassword"
+  }
+}
+
